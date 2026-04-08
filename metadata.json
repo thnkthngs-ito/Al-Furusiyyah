@@ -1,0 +1,5 @@
+{
+  "name": "AL-FURŪSIYYA",
+  "description": "A tactical archery training academy bridging 12th-century Mamluk heritage with modern AI and AR technology.",
+  "requestFramePermissions": ["camera", "microphone"]
+}

@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Kufam", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Kufam", ui-sans-serif, system-ui, sans-serif;
+  --font-tactical: "Space Grotesk", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #f2ca50;
+  --color-primary-container: #d4af37;
+  --color-on-primary: #3c2f00;
+  --color-on-primary-container: #554300;
+
+  --color-surface: #131315;
+  --color-surface-dim: #131315;
+  --color-surface-bright: #39393b;
+  --color-surface-container-lowest: #0e0e10;
+  --color-surface-container-low: #1c1b1d;
+  --color-surface-container: #201f21;
+  --color-surface-container-high: #2a2a2c;
+  --color-surface-container-highest: #353437;
+
+  --color-on-surface: #e5e1e4;
+  --color-on-surface-variant: #d0c5af;
+
+  --color-tertiary: #58e7aa;
+  --color-on-tertiary: #003824;
+
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+
+  --color-outline: #99907c;
+  --color-outline-variant: #4d4635;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body selection:bg-primary/30;
+  }
+}
+
+@layer components {
+  .gold-leaf-border {
+    @apply border border-primary/20;
+  }
+
+  .glass-panel {
+    @apply bg-surface/40 backdrop-blur-xl border border-primary/10;
+  }
+
+  .mamluk-gradient {
+    @apply bg-gradient-to-br from-primary to-primary-container;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 12px rgba(242, 202, 80, 0.4);
+  }
+
+  .holographic-glow {
+    box-shadow: 0 0 40px rgba(242, 202, 80, 0.1);
+  }
+
+  .manuscript-scan {
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 10px rgba(242, 202, 80, 0.15);
+  }
+
+  .tactical-line {
+    background: repeating-linear-gradient(90deg, var(--color-tertiary) 0, var(--color-tertiary) 2px, transparent 2px, transparent 4px);
+  }
+
+  .calligraphic-watermark {
+    @apply fixed top-[10%] right-[-5%] text-[20rem] opacity-[0.03] font-headline pointer-events-none z-0 text-on-surface rotate-[-15deg];
+  }
+
+  .holographic-line {
+    background: linear-gradient(to bottom, transparent, var(--color-primary), transparent);
+    @apply w-px opacity-20;
+  }
+
+  .manuscript-scanline {
+    background: linear-gradient(to bottom, transparent 50%, rgba(242, 202, 80, 0.05) 50%);
+    background-size: 100% 4px;
+  }
+
+  .parchment-texture {
+    @apply bg-surface-container-low;
+    background-image: radial-gradient(circle at 2px 2px, rgba(242, 202, 80, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 50%, var(--color-primary) 100%);
+  }
+
+  .calligraphic-bg {
+    @apply font-headline;
+    mask-image: linear-gradient(to bottom, black, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  }
+}
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+.animate-scan {
+  animation: scan 4s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
